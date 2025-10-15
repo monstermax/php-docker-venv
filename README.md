@@ -1,7 +1,7 @@
 
 # PHP Docker Venv
 
-A tiny self-extracting installer that bootstraps a Docker-based “venv-like” environment for PHP projects. It drops minimal files in your repo and lets you keep all configuration in `.envrc`. No npm required.
+A tiny self-extracting installer that bootstraps a Docker-based “venv-like” environment for PHP projects. It drops minimal files in your repo and lets you keep all configuration in `.envrc`.
 
 ## What it installs
 
