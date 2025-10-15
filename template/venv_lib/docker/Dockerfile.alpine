@@ -1,0 +1,53 @@
+
+# Docker: https://hub.docker.com/_/php
+# Github: 
+
+
+# Standard versions
+# php:8.4 => php:8.4-alpine
+
+
+#ARG BASE_IMAGE=php:8.4-alpine
+ARG BASE_IMAGE=php:8.4-alpine
+
+
+FROM ${BASE_IMAGE}
+
+# Alpine package manager
+RUN apk add --no-cache bash
+
+
+# Installer les dépendances système nécessaires
+RUN apk add --no-cache \
+    bash \
+    gcc \
+    g++ \
+    musl-dev \
+    linux-headers \
+    tk \
+    tcl \
+    tk-dev \
+    tcl-dev
+
+
+# Installer composer
+RUN wget -qO /tmp/composer-setup.php https://getcomposer.org/installer && \
+    php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
+
+
+RUN adduser -D -g '' php
+
+# Switch to the non-root 'php' user provided by the base image
+USER php
+
+
+# env & shell aliases
+ENV PATH=/home/php/.local/bin:$PATH
+
+
+
+RUN echo 'alias l="ls -l --color=auto"' >> /home/php/.bashrc && \
+    echo 'alias ll="ls -la --color=auto"' >> /home/php/.bashrc
+
+
+CMD ["tail", "-f", "/dev/null"]

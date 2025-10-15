@@ -1,0 +1,22 @@
+
+# PHP version (default = 8.4-alpine)
+
+# (Format: "${PHP_VERSION}-${DISTRIB}")
+# - PHP versions: 8.1 8.2 8.3 8.4 8.5
+# - Linux distrib: trixie trixie-slim bookworm bookworm-slim
+
+#export VENV_PHP_VERSION="8.4-trixie" # Debian 13 / PHP 8.4
+#export VENV_PHP_VERSION="8.4-alpine" # Alpine Linux / PHP 8.4
+
+
+# Allowed resources (default = unlimited)
+#export VENV_MEM_LIMIT=512m
+#export VENV_CPU_LIMIT=$(($(nproc) * 3 / 4))
+#export VENV_PIDS_LIMIT=200
+
+
+
+# Activate the venv
+export VENV_DIR=$(realpath $(dirname $BASH_SOURCE))
+source $HOME/.php-docker-venv/venv_lib/scripts/venv-activate
+
